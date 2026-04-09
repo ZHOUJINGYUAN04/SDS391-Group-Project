@@ -1,0 +1,149 @@
+\documentclass[landscape,25pt,a0paper]{tikzposter}
+
+% ------------------------------------------------
+% Packages
+% ------------------------------------------------
+\usepackage{lipsum} % for dummy text; remove if not needed
+\usepackage{amsmath,amssymb}
+\usepackage{float}
+
+\usepackage[backend=bibtex, style=numeric, sorting=none]{biblatex}
+\addbibresource{mybib.bib} % Your bib file
+
+
+% ------------------------------------------------
+% Colors and Theme
+% ------------------------------------------------
+\definecolor{SmithOrange}{HTML}{EFA92E}
+\definecolor{SmithNavy}{HTML}{222b3f}
+
+\usetheme{Default}
+\usecolorstyle{Spain}  % full-width style for header
+
+% Override colors
+\colorlet{titlebgcolor}{SmithNavy}
+\colorlet{titlefgcolor}{white}
+\colorlet{blocktitlebgcolor}{SmithOrange}
+\colorlet{blocktitlefgcolor}{black}
+\colorlet{blockbodybgcolor}{white}
+\colorlet{blockbodyfgcolor}{black}
+\colorlet{backgroundcolor}{white}
+\colorlet{framecolor}{SmithNavy}
+
+% ------------------------------------------------
+% Title style tweaks (optional)
+% ------------------------------------------------
+\makeatletter
+% \renewcommand{\TP@titlegraph}{}
+% \renewcommand{\titlefont}{\bfseries\sffamily}
+% \renewcommand{\authorfont}{\Large\sffamily}
+% \renewcommand{\TP@institute}{\normalsize} % if you really want to change institute style
+\makeatother
+
+% Make the title block wide and tall
+\usetitlestyle[width=1\paperwidth]{Filled}
+
+% ------------------------------------------------
+% Title graphics: logos in the title corners
+% ------------------------------------------------
+\titlegraphic{%
+  \begin{tikzpicture}[remember picture,overlay]
+    % Left logo
+    \node[anchor=west,yshift=-5cm,xshift=-50cm] at (current page.north west) {%
+      \includegraphics[height=5cm]{yellow_blue_gates.png}%
+    };
+    % Right logo
+    \node[anchor=west,yshift=-5cm,xshift=50cm] at (current page.north west) {%
+      \includegraphics[height=5cm]{bear.png}%
+    };
+  \end{tikzpicture}%
+}
+% ------------------------------------------------
+% Title, Authors, Affiliations
+% ------------------------------------------------
+\title{Modeling Weekly Pneumonia and Influenza Mortality Using Time Series Methods}
+
+\author{
+  Fu Yu Zhang, Zhou Jingyuan $^{1,2}$
+}
+
+\institute{
+  $^{1}$ Department of Mathematics, Smith College \quad
+  $^{2}$ Program of Statistics \& Data Science, Smith College \quad
+  $^{3}$ Department of Statistics, University of California Riverside
+}
+
+% ------------------------------------------------
+% Document
+% ------------------------------------------------
+\begin{document}
+\maketitle
+
+% Three-column layout
+\begin{columns}
+
+  %===== Column 1 =====
+  \column{0.32}
+  \block{Introduction}{
+    During the period of September 29, 2024 to August 30, 2025, the U.S. Centers for Disease Control and Prevention (CDC) classified the U.S. influenza season as ``high severity,'' describing it as the most severe season since 2017--2018 based on multiple indicators, including influenza-associated outpatient visits, hospitalizations, and deaths (CDC, 2025). This characterization highlights the continuing public health significance of influenza and closely related respiratory complications, including pneumonia, and underscores how rapidly disease burden can intensify within a single season. Motivated by the recent severe season and the need for interpretable surveillance evidence, this study analyzes weekly pneumonia and influenza (P\&I) mortality to assess how demographic factors shape mortality outcomes over time. Our primary research question is: How age groups influence weekly pneumonia and influenza mortality? Using the deaths from pneumonia and Influenza (P\&I) and all deaths, by state and region dataset from the National Center for Health Statistics Mortality Surveillance System, we further examine two sub-questions: (1) What seasonal patterns and cyclical patterns present? (2) What are the long-term trends and how effectively can these patterns be forecasted? (National Center for Health Statistics Mortality Surveillance System, 2019).
+  }
+
+  \block{Data \& Context}{
+    \lipsum[2]
+    \begin{center}
+      \includegraphics[width=0.9\linewidth,keepaspectratio]{rplot_example.png}\\
+          {\small \textbf{Figure 1.} Need to manually put figure numbers unfortunately}
+    \end{center}
+  }
+
+  %===== Column 2 =====
+  \column{0.32}
+  \block{Methods \& Results}{
+    \lipsum[3]
+
+ \begin{center}
+    \begin{tabular}{rrrrr}
+         \hline
+        & Estimate & Std. Error & t value & Pr($>$$|$t$|$) \\ 
+         \hline
+        (Intercept) & -135.8852 & 22.2520 & -6.11 & 0.0000 \\ 
+      Time & 0.1003 & 0.0119 & 8.42 & 0.0000 \\ 
+        \hline
+    \end{tabular}
+    \vspace{0.5em}
+    
+    {\small \textbf{Table 1.} Need to manually put table numbers unfortunately}
+  \end{center}
+    
+    \lipsum[3]
+
+    \begin{center}
+      \includegraphics[width=0.45\linewidth,keepaspectratio]{example2.png}\includegraphics[width=0.45\linewidth,keepaspectratio]{example3.png}\\
+      
+      {\small \textbf{Figure 2.} (\textit{Left}) A plot of the residuals over time. (\textit{Right}) A histogram of residuals.}
+    \end{center}
+
+  Some text here that has citations \cite{andrews1991heteroskedasticity}. Here are a few texts about FN David \cite{david1962games, laird1989conversation}. 
+    
+  }
+
+
+  %===== Column 3 =====
+  \column{0.32}
+  \block{Discussion}{
+    \lipsum[5-7]
+  }
+
+  \block{Citations}{
+    \printbibliography[heading=none]
+  }
+  \block{Contact Information}{
+    \begin{itemize}
+        \item Fu Yuzhang: Rfu@smith.edu
+        \item Zhou Jingyuan: jzhou71@smith.edu
+    \end{itemize}
+  }
+
+\end{columns}
+
+\end{document}
